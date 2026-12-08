@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LumiResearch — Trợ lý Khóa luận & Nghiên cứu Khoa học</title>
+  <meta name="description" content="LumiResearch — văn phòng AI dễ thương giúp bạn làm Khóa luận tốt nghiệp & Nghiên cứu khoa học. Tải miễn phí cho Windows & Linux." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>" />
+  <style>
+    :root {
+      --ivory: #fdfbf7;
+      --ivory-2: #f7f1e6;
+      --line: #eadfcb;
+      --ink: #292524;
+      --muted: #78716c;
+      --amber: #f59e0b;
+      --amber-d: #d97706;
+      --pink: #ec4899;
+      --purple: #a855f7;
+      --mint: #10b981;
+      --sky: #0ea5e9;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fde7c2 0%, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #fbd5ec 0%, transparent 55%),
+        var(--ivory);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; }
+    .brand-badge { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.05); font-size: 20px; }
+    .nav-links a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 18px; }
+    .nav-links a:hover { color: var(--amber-d); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 700; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 16px 0 14px; letter-spacing: -.02em; }
+    .grad { background: linear-gradient(90deg, var(--purple), var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 17px; color: #57534e; max-width: 540px; margin: 0 0 26px; }
+
+    .dl-main {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 28px; border-radius: 18px; border: 0; cursor: pointer;
+      background: linear-gradient(90deg, var(--amber), #f97316);
+      color: #fff; font-size: 17px; font-weight: 800; text-decoration: none;
+      box-shadow: 0 10px 25px -8px rgba(245, 158, 11, .6);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .dl-main:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(245, 158, 11, .7); }
+    .dl-main[aria-disabled="true"] { background: #d6d3d1; box-shadow: none; cursor: progress; transform: none; }
+    .dl-main svg { width: 22px; height: 22px; }
+    .dl-sub { display: block; font-size: 12px; font-weight: 600; opacity: .9; margin-top: 2px; }
+    .dl-meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .dl-alt { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 700; text-decoration: none; color: #44403c;
+    }
+    .chip:hover { border-color: var(--amber); color: var(--amber-d); }
+
+    /* Mascot card */
+    .mascot {
+      position: relative; background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 28px;
+      box-shadow: 0 20px 50px -25px rgba(120, 80, 20, .35); text-align: center;
+    }
+    .mascot svg { width: 210px; height: 210px; animation: bob 3.2s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+    .bubble {
+      display: inline-block; margin-top: 10px; padding: 10px 16px; border-radius: 16px 16px 16px 4px;
+      background: #fdf2f8; border: 1px solid #fbcfe8; font-size: 14px; font-weight: 600; color: #9d174d;
+    }
+    .desks { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    .desk { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; color: #fff; }
+
+    /* Sections */
+    section { padding: 50px 0; }
+    h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+    .sec-lead { color: var(--muted); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(120, 80, 20, .35); }
+    .card .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: #57534e; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; margin-bottom: 8px; }
+
+    /* Steps */
+    .tabs { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 18px; }
+    .tab { border: 0; background: transparent; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--muted); font-family: inherit; }
+    .tab.active { background: var(--amber); color: #fff; }
+    .steps { display: none; }
+    .steps.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fef3c7; color: #92400e; font-weight: 800; margin-bottom: 10px; }
+    .step h3 { margin: 0 0 6px; font-size: 16px; }
+    .step p { margin: 0; font-size: 14px; color: #57534e; }
+    code { background: #f5f5f4; border: 1px solid #e7e5e4; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+
+    .note {
+      margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: #f0fdf4; border: 1px solid #bbf7d0;
+      color: #14532d; font-size: 14px;
+    }
+    .note.warn { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+
+    /* FAQ */
+    details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "＋"; float: right; color: var(--amber-d); }
+    details[open] summary::after { content: "－"; }
+    details p { margin: 10px 0 0; color: #57534e; font-size: 14px; }
+
+    /* CTA */
+    .cta {
+      text-align: center; padding: 44px 24px; border-radius: 30px;
+      background: linear-gradient(135deg, #fff7ed, #fdf2f8 60%, #f5f3ff);
+      border: 1px solid var(--line);
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 0 40px; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid, .steps.active { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-badge">🦊</span> LumiResearch
+      </a>
+      <div class="nav-links">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cai-dat">Cách cài đặt</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <span class="pill">✨ Dành riêng cho Khóa luận & Nghiên cứu khoa học</span>
+        <h1>Cả một <span class="grad">văn phòng AI dễ thương</span> cùng bạn làm khóa luận</h1>
+        <p class="lead">
+          Mở thư mục tài liệu là các bạn AI tự đọc sẵn hết. Có bạn chuyên phản biện, bạn tìm bài báo thật,
+          bạn xử lý số liệu, bạn hướng dẫn viết bản thảo — còn bạn chỉ việc hỏi và duyệt thôi.
+        </p>
+
+        <a id="dlMain" class="dl-main" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>
+            <span id="dlLabel">Đang tìm bản cài đặt mới nhất...</span>
+            <span id="dlSub" class="dl-sub">Miễn phí · Không cần cài thêm Python</span>
+          </span>
+        </a>
+        <div id="dlMeta" class="dl-meta"></div>
+        <div id="dlAlt" class="dl-alt"></div>
+      </div>
+
+      <div class="mascot">
+        <!-- Bé Lumi fox -->
+        <svg viewBox="0 0 200 200" aria-label="Bé Lumi">
+          <ellipse cx="100" cy="182" rx="56" ry="9" fill="#f3e8d6"/>
+          <path d="M48 70 L62 22 L88 58 Z" fill="#fb923c"/>
+          <path d="M152 70 L138 22 L112 58 Z" fill="#fb923c"/>
+          <path d="M57 62 L64 36 L78 56 Z" fill="#fde68a"/>
+          <path d="M143 62 L136 36 L122 56 Z" fill="#fde68a"/>
+          <ellipse cx="100" cy="98" rx="60" ry="52" fill="#fb923c"/>
+          <path d="M100 150 C66 150 52 124 56 104 C70 118 84 122 100 122 C116 122 130 118 144 104 C148 124 134 150 100 150 Z" fill="#fff7ed"/>
+          <ellipse cx="78" cy="96" rx="8" ry="10" fill="#292524"/>
+          <ellipse cx="122" cy="96" rx="8" ry="10" fill="#292524"/>
+          <circle cx="80.5" cy="92" r="3" fill="#fff"/>
+          <circle cx="124.5" cy="92" r="3" fill="#fff"/>
+          <ellipse cx="62" cy="114" rx="9" ry="5" fill="#f9a8d4" opacity=".8"/>
+          <ellipse cx="138" cy="114" rx="9" ry="5" fill="#f9a8d4" opacity=".8"/>
+          <path d="M94 112 Q100 117 106 112" stroke="#292524" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="100" cy="108" rx="5" ry="3.6" fill="#292524"/>
+          <rect x="70" y="148" width="60" height="30" rx="14" fill="#fb923c"/>
+          <rect x="84" y="152" width="32" height="20" rx="6" fill="#fef3c7"/>
+          <path d="M90 158 h20 M90 164 h14" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="bubble">Chào bạn! Mình là Bé Lumi 🦊<br/>Cùng làm khóa luận nhé!</div>
+        <div class="desks">
+          <span class="desk" style="background:#8b5cf6">🦉 Phản biện</span>
+          <span class="desk" style="background:#0ea5e9">🔎 Tìm bài</span>
+          <span class="desk" style="background:#10b981">📊 Dữ liệu</span>
+          <span class="desk" style="background:#f59e0b">📝 Bản thảo</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section id="tinh-nang">
+      <h2>Mọi thứ cần cho khóa luận, gói gọn trong 1 app</h2>
+      <p class="sec-lead">Thay cho cả 5 công cụ thầy cô hay gợi ý — và tự ghi lại "phần mềm hỗ trợ cái gì" để bạn khai báo.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico" style="background:#ede9fe">🦉</div>
+          <span class="tag" style="background:#ede9fe;color:#6d28d9">Thay Claude</span>
+          <h3>Phản biện & Soạn thảo</h3>
+          <p>Đọc sâu tài liệu, soi lỗ hổng lập luận, đóng vai Hội đồng chấm để bạn luyện bảo vệ.</p>
+        </div>
+        <div class="card">
+          <div class="ico" style="background:#e0f2fe">🔎</div>
+          <span class="tag" style="background:#e0f2fe;color:#0369a1">Thay Consensus</span>
+          <h3>Tìm bài báo thật</h3>
+          <p>Tra cứu bài báo khoa học có thật, tự kiểm tra DOI để không bao giờ bị bịa nguồn.</p>
+        </div>
+        <div class="card">
+          <div class="ico" style="background:#d1fae5">📊</div>
+          <span class="tag" style="background:#d1fae5;color:#047857">Thay R / RStudio</span>
+          <h3>Dữ liệu & Bảng biểu</h3>
+          <p>Làm sạch Excel/CSV, chạy thống kê, xuất bảng chuẩn APA và biểu đồ đẹp.</p>
+        </div>
+        <div class="card">
+          <div class="ico" style="background:#fef3c7">📝</div>
+          <span class="tag" style="background:#fef3c7;color:#b45309">Thay manuos</span>
+          <h3>Hướng dẫn Bản thảo</h3>
+          <p>Từ câu hỏi nghiên cứu → đề cương → bản thảo, xuất thẳng ra file Word (.docx).</p>
+        </div>
+        <div class="card">
+          <div class="ico" style="background:#fce7f3">🎙️</div>
+          <span class="tag" style="background:#fce7f3;color:#be185d">Rảnh tay</span>
+          <h3>Nói chuyện với Bé Lumi</h3>
+          <p>Bật mic và nói như nói với bạn bè. Bé Lumi luôn xác nhận lại trước khi làm gì.</p>
+        </div>
+        <div class="card">
+          <div class="ico" style="background:#ecfccb">📋</div>
+          <span class="tag" style="background:#ecfccb;color:#4d7c0f">Đúng yêu cầu thầy cô</span>
+          <h3>Tự động Khai báo AI</h3>
+          <p>Ghi lại mọi lần AI hỗ trợ và xuất "Nhật ký khai báo AI" ra Word chỉ bằng 1 nút bấm.</p>
+        </div>
+      </div>
+      <div class="note">
+        🔒 <strong>Riêng tư tuyệt đối:</strong> tài liệu, lịch sử trò chuyện và mọi file đều nằm ngay trên máy của bạn —
+        không tải lên bất kỳ máy chủ lạ nào. App dùng chính tài khoản Google của bạn qua Google Antigravity.
+      </div>
+    </section>
+
+    <!-- INSTALL STEPS -->
+    <section id="cai-dat">
+      <h2>Cài đặt trong 3 bước</h2>
+      <p class="sec-lead">Chỉ cần làm 1 lần — những lần sau app tự cập nhật, bạn chỉ việc bấm 1 nút.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="win">🪟 Windows</button>
+        <button class="tab" data-tab="linux">🐧 Linux</button>
+      </div>
+
+      <div class="steps active" id="steps-win">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Tải bộ cài</h3>
+          <p>Bấm nút <strong>Tải cho Windows</strong> ở trên để tải file <code>LumiResearch-Setup.exe</code>.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Mở file & cài đặt</h3>
+          <p>Nếu Windows hiện <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong> rồi bấm Next đến hết.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Mở app & chọn thư mục</h3>
+          <p>Mở <strong>LumiResearch</strong> trên màn hình Desktop, chọn thư mục tài liệu khóa luận là dùng được ngay!</p>
+        </div>
+      </div>
+
+      <div class="steps" id="steps-linux">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Tải bộ cài</h3>
+          <p>Bấm <strong>Tải cho Linux</strong> để tải file <code>.AppImage</code> (hoặc <code>.deb</code> cho Ubuntu).</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Cho phép chạy</h3>
+          <p>Chuột phải file → <strong>Properties</strong> → bật <strong>Allow executing as program</strong>, hoặc chạy <code>chmod +x LumiResearch-*.AppImage</code>.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Mở app & chọn thư mục</h3>
+          <p>Bấm đúp vào file để mở, chọn thư mục tài liệu khóa luận là bắt đầu làm việc.</p>
+        </div>
+      </div>
+
+      <div class="note warn">
+        💡 <strong>Trước khi dùng:</strong> máy cần có <a href="https://antigravity.google" target="_blank" rel="noopener"><strong>Google Antigravity</strong></a>
+        và đăng nhập bằng tài khoản Google của bạn (app sẽ dùng tài khoản này để chạy các bạn AI).
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="hoi-dap">
+      <h2>Hỏi đáp nhanh</h2>
+      <p class="sec-lead">Những điều hay được hỏi nhất.</p>
+      <details>
+        <summary>App có mất phí không?</summary>
+        <p>App hoàn toàn miễn phí. Các bạn AI chạy bằng hạn mức của tài khoản Google Antigravity của bạn — có nút <strong>Hạn mức %</strong> ngay trong app để bạn theo dõi.</p>
+      </details>
+      <details>
+        <summary>Làm sao để cập nhật bản mới?</summary>
+        <p>Không cần tải lại! Mỗi khi có bản mới, góc trên của app sẽ hiện nút <strong>✨ Cập nhật</strong>. Bấm 1 cái là app tự cài và mở lại — giữ nguyên toàn bộ tài liệu, lịch sử chat và những điều AI đã học được.</p>
+      </details>
+      <details>
+        <summary>Tài liệu của mình có bị gửi đi đâu không?</summary>
+        <p>Không. Mọi thứ được lưu trong chính thư mục dự án trên máy bạn (thư mục ẩn <code>.lumiresearch</code>). File do AI tạo ra nằm riêng trong thư mục <code>outputs/</code> để không lẫn với tài liệu gốc.</p>
+      </details>
+      <details>
+        <summary>Thư mục có nhiều file, file rất dài thì sao?</summary>
+        <p>Thoải mái! App tự lập chỉ mục toàn bộ tài liệu (kể cả file Word/PDF hàng trăm trang) ngay trên máy, rồi mỗi lần bạn hỏi sẽ tự tìm đúng đoạn liên quan — nhanh và tiết kiệm hạn mức.</p>
+      </details>
+      <details>
+        <summary>Windows báo "Windows protected your PC" có sao không?</summary>
+        <p>Không sao đâu. Đây là cảnh báo chung cho phần mềm chưa mua chứng chỉ ký số. Bấm <strong>More info</strong> → <strong>Run anyway</strong> là cài được bình thường.</p>
+      </details>
+    </section>
+
+    <!-- CTA -->
+    <section>
+      <div class="cta">
+        <h2>Sẵn sàng cùng Bé Lumi làm khóa luận chưa? 🦊</h2>
+        <p class="sec-lead">Tải về và mở thư mục tài liệu đầu tiên của bạn ngay hôm nay.</p>
+        <a id="dlCta" class="dl-main" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="dlCtaLabel">Tải LumiResearch</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Làm với 💛 dành tặng một người đặc biệt · LumiResearch
+      <span id="footVer"></span>
+    </footer>
+  </div>
+
+  <script>
+    const OWNER = "n9h1a303";
+    const REPO = "lumiresearch-releases";
+    const RELEASES_PAGE = `https://github.com/${OWNER}/${REPO}/releases/latest`;
+
+    function detectOS() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+      if (plat.includes("win") || ua.includes("windows")) return "win";
+      if (plat.includes("mac") || ua.includes("mac os")) return "mac";
+      if (ua.includes("android") || ua.includes("iphone") || ua.includes("ipad")) return "mobile";
+      if (plat.includes("linux") || ua.includes("linux")) return "linux";
+      return "win";
+    }
+
+    function fmtSize(bytes) {
+      if (!bytes) return "";
+      return (bytes / (1024 * 1024)).toFixed(0) + " MB";
+    }
+
+    function fmtDate(iso) {
+      try { return new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }); }
+      catch { return ""; }
+    }
+
+    function setButton(el, href, label, sub) {
+      el.href = href;
+      el.removeAttribute("aria-disabled");
+      const lbl = el.querySelector("#dlLabel") || el.querySelector("#dlCtaLabel");
+      if (lbl) lbl.textContent = label;
+      const s = el.querySelector("#dlSub");
+      if (s && sub) s.textContent = sub;
+    }
+
+    async function loadRelease() {
+      const os = detectOS();
+      const mainBtn = document.getElementById("dlMain");
+      const ctaBtn = document.getElementById("dlCta");
+      const meta = document.getElementById("dlMeta");
+      const alt = document.getElementById("dlAlt");
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) throw new Error("no-release");
+        const rel = await res.json();
+        const assets = rel.assets || [];
+        const exe = assets.find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
+        const appimg = assets.find((a) => /\.AppImage$/i.test(a.name));
+        const deb = assets.find((a) => /\.deb$/i.test(a.name));
+        const ver = (rel.tag_name || "").replace(/^v/, "");
+
+        let primary = null, label = "", sub = "";
+        if (os === "linux" && (appimg || deb)) {
+          primary = appimg || deb;
+          label = "Tải cho Linux";
+          sub = `${primary.name.endsWith(".deb") ? ".deb" : ".AppImage"} · v${ver} · ${fmtSize(primary.size)}`;
+        } else if (exe) {
+          primary = exe;
+          label = os === "win" ? "Tải cho Windows" : "Tải bản Windows";
+          sub = `.exe · v${ver} · ${fmtSize(exe.size)}`;
+        }
+
+        if (!primary) throw new Error("no-assets");
+
+        setButton(mainBtn, primary.browser_download_url, label, sub);
+        setButton(ctaBtn, primary.browser_download_url, `${label} (v${ver})`);
+        meta.textContent = `Phiên bản mới nhất v${ver} · cập nhật ngày ${fmtDate(rel.published_at)}`
+          + (os === "mac" ? " · Hiện app hỗ trợ Windows & Linux." : "")
+          + (os === "mobile" ? " · Hãy mở trang này trên máy tính để cài đặt nhé!" : "");
+        document.getElementById("footVer").textContent = `· v${ver}`;
+
+        const chips = [];
+        if (exe && primary !== exe) chips.push(`<a class="chip" href="${exe.browser_download_url}">🪟 Windows (.exe)</a>`);
+        if (appimg && primary !== appimg) chips.push(`<a class="chip" href="${appimg.browser_download_url}">🐧 Linux (.AppImage)</a>`);
+        if (deb && primary !== deb) chips.push(`<a class="chip" href="${deb.browser_download_url}">📦 Ubuntu/Debian (.deb)</a>`);
+        chips.push(`<a class="chip" href="${RELEASES_PAGE}" target="_blank" rel="noopener">📜 Tất cả phiên bản</a>`);
+        alt.innerHTML = chips.join("");
+
+        // Auto-select matching install tab
+        if (os === "linux") document.querySelector('[data-tab="linux"]').click();
+      } catch (e) {
+        mainBtn.href = RELEASES_PAGE;
+        mainBtn.target = "_blank";
+        mainBtn.removeAttribute("aria-disabled");
+        document.getElementById("dlLabel").textContent = "Bản cài đặt đang được chuẩn bị...";
+        document.getElementById("dlSub").textContent = "Vui lòng quay lại sau ít phút nhé!";
+        ctaBtn.href = RELEASES_PAGE;
+        ctaBtn.target = "_blank";
+        ctaBtn.removeAttribute("aria-disabled");
+        meta.textContent = "Bé Lumi đang đóng gói bản mới nhất 📦 — trang sẽ tự hiện nút tải khi sẵn sàng.";
+        setTimeout(loadRelease, 60000);
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".steps").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`steps-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    loadRelease();
+  </script>
+</body>
+</html>
